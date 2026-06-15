@@ -1,0 +1,52 @@
+# ==========================================================
+# CONFIGURAÇÃO GERAL DO DIORAMA
+# ==========================================================
+camera 0.0 6.0 12.0 0.0 -0.5 -1.0
+
+# Luz principal 
+light 3.0 8.0 3.0 1.0 0.95 0.85
+
+# ==========================================================
+# DEFINIÇÃO DOS MODELOS
+# ==========================================================
+model_def tocha prop_wall_torch.obj
+model_def corrente prop_wall_chains.obj
+model_def caixa prop_floor_crate.obj
+model_def chao struct_floor_normal.obj
+model_def cube cube.obj
+model_def barrel prop_floor_barrel.obj
+model_def suzanne suzanne.obj
+
+# ==========================================================
+# INSTÂNCIAS DO MUNDO
+# ==========================================================
+
+# --- 1. O CHÃO (Usando o novo modelo 'chao' em escala maior) ---
+# Ajuste a escala (os três primeiros valores após a rotação) para o tamanho desejado
+object chao 0.0 -0.5 0.0  0.0 0.0 0.0  10.0 1.0 10.0  none 0.0
+
+# --- 2. PAREDES (Usando 'cube' com escala ajustada) ---
+# Parede Esquerda
+object cube -5.0 1.5 0.0   0.0 0.0 0.0  0.2 2.0 10.0  none 0.0
+# Parede Direita
+object cube  5.0 1.5 0.0   0.0 0.0 0.0  0.2 2.0 10.0  none 0.0
+# Parede de Fundo
+object cube  0.0 1.5 -5.0  0.0 0.0 0.0  10.0 2.0 0.2  none 0.0
+# 2. Suzanne girando no centro
+object suzanne  0.0 1.0 0.0  0.0 0.0 0.0   1.0 1.0 1.0  spin_y 5
+
+# O Cubo (Movimento Bézier definido como 'bezier')
+object cube  0.0 0.0 0.0  0.0 0.0 0.0   0.5 0.5 0.5 bezier 0.5
+bezier_points cube -3.0 2.0 3.0  -1.0 5.0 -3.0  1.0 5.0 -3.0  3.0 2.0 3.0
+
+# 4. Tochas nas paredes (Luzes posicionadas próximas a elas)
+object tocha -4.9 2.0 0.0  0.0 0.0 0.0  1.0 1.0 1.0  none 0.0
+object tocha  4.9 2.0 0.0  0.0 0.0 0.0  1.0 1.0 1.0  none 0.0
+# Adicione luzes extras aqui se o seu motor suportar múltiplas luzes
+# luz_ponto -4.9 2.5 0.0  1.0 0.5 0.0
+# luz_ponto  4.9 2.5 0.0  1.0 0.5 0.0
+
+# 5. Detalhes (Caixas, Correntes e Barris)
+object caixa   -3.0 -0.4  3.0  0.0 0.0 0.0  1.0 1.0 1.0  none 0.0
+object barrel   3.0 -0.4  3.0  0.0 0.0 0.0  1.0 1.0 1.0  none 0.0
+object corrente 0.0  3.0 -4.9  0.0 0.0 0.0  1.0 1.0 1.0  none 0.0
